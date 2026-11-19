@@ -27,6 +27,9 @@ Sito personale di **Enrico Biasini**, System Integrator presso Team Building S.r
 ```
 portfolio/
 ├── index.html
+├── assets/
+│   ├── knx-logo.png
+│   └── bms-ecostruxure.jpg
 ├── cv-enrico-biasini.pdf
 └── README.md
 ```
