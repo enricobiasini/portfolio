@@ -50,7 +50,6 @@
             --line: #1d1f25;
             --accent: #f2f2ee;
             --accent-rgb: 242, 242, 238;
-            --led: #3ee089;
             --cream: #f2f2ee;
         }
 
@@ -130,41 +129,6 @@
         .btn-arrow { display: inline-block; transition: transform .25s cubic-bezier(.2,.7,.2,1); }
         a:hover > .btn-arrow, button:hover > .btn-arrow { transform: translate(2px, -2px); }
         a:hover > .btn-arrow-down { transform: translateY(3px); }
-
-        /* ---------- Device card (hero) ---------- */
-        .tilt { perspective: 1000px; }
-        .device {
-            position: relative; overflow: hidden; border-radius: 14px;
-            background:
-                linear-gradient(160deg, #16181e, #0d0e12 60%);
-            border: 1px solid #262931;
-            box-shadow: 0 30px 60px -20px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.06);
-            transform-style: preserve-3d;
-            will-change: transform;
-        }
-        .device__pattern {
-            position: absolute; inset: 0; opacity: .35; pointer-events: none;
-            background-image: repeating-radial-gradient(circle at 85% 120%, transparent 0 9px, rgba(255,255,255,.035) 9px 10px);
-        }
-        .device__sheen {
-            position: absolute; inset: -40%; pointer-events: none; mix-blend-mode: screen;
-            background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.09) 48%, transparent 60%);
-        }
-
-        /* ---------- Isometric building card ---------- */
-        .iso-wrap { aspect-ratio: 530 / 380; }
-        .iso-wrap svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-        .iso-face { transition: fill .5s, stroke .5s; }
-        .iso-win { fill: #1b1e25; transition: fill .6s ease, opacity .6s ease; }
-        .iso-win.on { fill: #ffd98c; }
-        .iso-lead { fill: none; stroke: #3a3e47; stroke-width: 1; transition: stroke-dashoffset 1s cubic-bezier(.2,.7,.2,1), stroke .4s; }
-        .iso-dot { fill: #5a5e68; transition: fill .4s; }
-        .iso-fan { transform-box: fill-box; transform-origin: center; }
-        .iso-label { position: absolute; transition: opacity .6s, transform .6s; }
-        .js .device:not(.is-booted) .iso-label { opacity: 0; transform: translateX(8px); }
-        .iso-label__k { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: #68686e; transition: color .4s; }
-        .iso-label__v { color: #fff; font-weight: 500; font-size: 13px; line-height: 1.25; margin-top: 2px; }
-        @media (min-width: 640px) { .iso-label__v { font-size: 15px; } }
 
         /* ---------- Row Inversion on Hover ---------- */
         .task-row {
@@ -286,8 +250,8 @@
         <section id="hero" class="border-b border-[#1d1f25] relative">
             <div class="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 relative">
 
-                <!-- Left Column (7 cols) -->
-                <div class="lg:col-span-7 px-4 sm:px-8 py-14 sm:py-20 lg:py-24 lg:border-r border-[#1d1f25] flex flex-col justify-between relative overflow-hidden">
+                <!-- Hero text -->
+                <div class="lg:col-span-12 px-4 sm:px-8 py-14 sm:py-20 lg:py-24 relative">
                     <div class="relative">
                         <!-- Small Mono Label -->
                         <div class="flex items-center gap-2 font-mono-label text-[11px] uppercase text-[#8e8e96] mb-6">
@@ -319,40 +283,6 @@
                                 <span>SCARICA CV</span>
                                 <span class="btn-arrow btn-arrow-down">↓</span>
                             </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Column (5 cols): profile card -->
-                <div class="lg:col-span-5 px-4 sm:px-8 py-14 sm:py-20 lg:py-24 bg-[#0b0c0f]/80 relative overflow-hidden flex flex-col justify-center">
-
-                    <!-- Giant Subtle 'B' Watermark -->
-                    <div aria-hidden="true" class="pointer-events-none select-none absolute -right-6 bottom-6 font-display font-extrabold text-[240px] leading-none text-white/[0.03]">
-                        B
-                    </div>
-
-                    <!-- Building profile card (isometric) -->
-                    <div class="relative z-10">
-                        <div class="tilt" data-tilt>
-                            <div class="device p-5 sm:p-6" id="device" role="img" aria-label="Enrico Biasini — System Integrator presso Team Building Srl, studente di Informatica all'Università di Padova, sede Padova">
-                                <div class="device__pattern" aria-hidden="true"></div>
-                                <div class="device__sheen" data-sheen aria-hidden="true"></div>
-
-                                <div class="relative flex items-start justify-between gap-4" aria-hidden="true">
-                                    <div>
-                                        <div class="font-mono-label text-[9px] uppercase text-[#68686e]">SYSTEM INTEGRATOR · BMS · KNX</div>
-                                        <div class="font-display font-bold text-2xl sm:text-[28px] text-white leading-tight mt-1.5">Enrico Biasini</div>
-                                    </div>
-                                </div>
-
-                                <div class="iso-wrap relative mt-2" id="iso" aria-hidden="true">
-                                    <svg id="iso-svg" viewBox="0 0 530 380"></svg>
-                                </div>
-
-                                <div class="relative flex items-center justify-between gap-3 pt-3 border-t border-white/[0.06]" aria-hidden="true">
-                                    <span class="font-mono-label text-[9px] uppercase text-[#68686e]">KNX · BACNET · MODBUS · DALI</span>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -866,7 +796,6 @@
     <script>
     (function () {
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
         /* ---------- Live clock for Padova (Europe/Rome) ---------- */
         function updatePadovaClock() {
@@ -983,143 +912,6 @@
         }
         menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
         menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-
-        /* ---------- 3D tilt with spring ---------- */
-        function tilt(wrap) {
-            const inner = wrap.firstElementChild;
-            const sheen = wrap.querySelector('[data-sheen]');
-            const MAX = inner.classList.contains('device') ? 9 : 4;
-            let rx = 0, ry = 0, vx = 0, vy = 0, tx = 0, ty = 0, raf = 0;
-            const k = 0.09, damp = 0.78;
-            function frame() {
-                vx = (vx + (tx - rx) * k) * damp; vy = (vy + (ty - ry) * k) * damp;
-                rx += vx; ry += vy;
-                inner.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
-                if (sheen) sheen.style.transform = 'translate3d(' + (ry / MAX * 22).toFixed(2) + '%,' + (-rx / MAX * 22).toFixed(2) + '%,0)';
-                if (Math.abs(tx - rx) + Math.abs(ty - ry) + Math.abs(vx) + Math.abs(vy) > 0.01) raf = requestAnimationFrame(frame);
-                else raf = 0;
-            }
-            const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
-            wrap.addEventListener('pointermove', e => {
-                if (e.pointerType !== 'mouse') return;
-                const r = wrap.getBoundingClientRect();
-                const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-                ty = x * 2 * MAX; tx = -y * 2 * MAX; kick();
-            });
-            wrap.addEventListener('pointerleave', () => { tx = 0; ty = 0; kick(); });
-        }
-        if (!reduce && finePointer) document.querySelectorAll('[data-tilt]').forEach(tilt);
-
-        /* ---------- Profile card ---------- */
-        const device = document.getElementById('device');
-
-        /* ---------- Isometric building card ---------- */
-        const bms = (function () {
-            const NS = 'http://www.w3.org/2000/svg';
-            const svg = document.getElementById('iso-svg');
-            const wrap = document.getElementById('iso');
-            const VW = 530, VH = 380;
-            const OX = 150, OY = 198, W = 165, D = 108, H = 50;
-            const iso = (x, y, z) => [OX + (x - y) * 0.866, OY + (x + y) * 0.5 - z];
-            const P = pts => pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
-            const mk = (tag, attrs, parent) => {
-                const e = document.createElementNS(NS, tag);
-                for (const k in attrs) e.setAttribute(k, attrs[k]);
-                (parent || svg).appendChild(e); return e;
-            };
-            const DATA = [['P3 · Ruolo', 'System Integrator'], ['P2 · Azienda', 'Team Building Srl'], ['P1 · Studio', 'Informatica UniPD'], ['PT · Sede', 'Padova, Italia']];
-
-            // ground footprint
-            mk('polygon', { points: P([iso(-28, -28, 0), iso(W + 28, -28, 0), iso(W + 28, D + 28, 0), iso(-28, D + 28, 0)]), fill: 'none', stroke: '#1f2229', 'stroke-dasharray': '3 5' });
-
-            // floors (0 = ground)
-            const floors = [];
-            for (let fl = 0; fl < 4; fl++) {
-                const z0 = fl * H, z1 = z0 + H;
-                const g = mk('g', { class: 'iso-floor' });
-                mk('polygon', { class: 'iso-face iso-face--l', points: P([iso(0, D, z0), iso(W, D, z0), iso(W, D, z1), iso(0, D, z1)]), fill: '#14161c', stroke: '#2c2f37' }, g);
-                mk('polygon', { class: 'iso-face iso-face--r', points: P([iso(W, 0, z0), iso(W, D, z0), iso(W, D, z1), iso(W, 0, z1)]), fill: '#101217', stroke: '#2c2f37' }, g);
-                const wins = [];
-                for (let i = 0; i < 6; i++) {
-                    const a = W / 6, x0 = i * a + a * .22, x1 = x0 + a * .56, za = z0 + H * .26, zb = z0 + H * .78;
-                    wins.push(mk('polygon', { class: 'iso-win', points: P([iso(x0, D, za), iso(x1, D, za), iso(x1, D, zb), iso(x0, D, zb)]) }, g));
-                }
-                for (let j = 0; j < 4; j++) {
-                    const a = D / 4, y0 = j * a + a * .22, y1 = y0 + a * .56, za = z0 + H * .26, zb = z0 + H * .78;
-                    const w = mk('polygon', { class: 'iso-win', points: P([iso(W, y0, za), iso(W, y1, za), iso(W, y1, zb), iso(W, y0, zb)]) }, g);
-                    w.style.opacity = .8; wins.push(w);
-                }
-                floors.push({ g, wins });
-            }
-            const TOP = 4 * H;
-            mk('polygon', { points: P([iso(0, 0, TOP), iso(W, 0, TOP), iso(W, D, TOP), iso(0, D, TOP)]), fill: '#1a1d24', stroke: '#2c2f37' });
-
-            // rooftop AHU with fan
-            const R = 16;
-            mk('polygon', { points: P([iso(20, 50, TOP), iso(72, 50, TOP), iso(72, 50, TOP + R), iso(20, 50, TOP + R)]), fill: '#181a20', stroke: '#3a3e47' });
-            mk('polygon', { points: P([iso(72, 20, TOP), iso(72, 50, TOP), iso(72, 50, TOP + R), iso(72, 20, TOP + R)]), fill: '#14161b', stroke: '#3a3e47' });
-            mk('polygon', { points: P([iso(20, 20, TOP + R), iso(72, 20, TOP + R), iso(72, 50, TOP + R), iso(20, 50, TOP + R)]), fill: '#22252d', stroke: '#3a3e47' });
-            const fc = iso(46, 35, TOP + R);
-            const fanWrap = mk('g', { transform: 'translate(' + fc[0].toFixed(1) + ' ' + fc[1].toFixed(1) + ') scale(1 0.58)' });
-            mk('circle', { r: 13, fill: 'none', stroke: '#3a3e47' }, fanWrap);
-            const fan = mk('g', { class: 'iso-fan' }, fanWrap);
-            mk('rect', { x: -13, y: -13, width: 26, height: 26, fill: 'none', stroke: 'none' }, fan);
-            mk('path', { d: 'M0 -11V11M-11 0H11', stroke: '#5a5e68', 'stroke-width': 2 }, fan);
-
-            // bus riser on the right face (vertical flow)
-            const r0 = iso(W, D * .06, 0), r1 = iso(W, D * .06, TOP);
-            mk('line', { x1: r0[0], y1: r0[1], x2: r1[0], y2: r1[1], stroke: '#2c2f37' });
-
-            // leaders + HTML labels
-            const LX = 338, leads = [], dots = [], labels = [];
-            for (let f = 0; f < 4; f++) {
-                const fl = 3 - f, z = fl * H + H / 2;
-                const a = iso(W, D * .55, z);
-                const y = 66 + f * 84;
-                const path = mk('path', { class: 'iso-lead', d: 'M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + ' L' + (LX - 30) + ' ' + y + ' L' + (LX - 8) + ' ' + y });
-                const dot = mk('circle', { class: 'iso-dot', cx: a[0].toFixed(1), cy: a[1].toFixed(1), r: 3 });
-                leads.push(path); dots.push(dot);
-                const lab = document.createElement('div');
-                lab.className = 'iso-label';
-                lab.style.left = (LX / VW * 100) + '%';
-                lab.style.top = ((y - 9) / VH * 100) + '%';
-                lab.style.right = '0';
-                lab.style.transitionDelay = (f * 90 + 300) + 'ms';
-                lab.innerHTML = '<div class="iso-label__k">' + DATA[f][0] + '</div><div class="iso-label__v">' + DATA[f][1] + '</div>';
-                wrap.appendChild(lab); labels.push(lab);
-            }
-            // leaders start undrawn
-            leads.forEach((p, i) => {
-                const len = p.getTotalLength ? p.getTotalLength() : 200;
-                p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
-                p.style.transitionDelay = (i * 90) + 'ms';
-            });
-
-            const PATTERN = [[1, 1, 1, 1, 1, 1, 1, 0, 1, 1], [0, 1, 1, 0, 1, 0, 1, 1, 0, 1], [1, 0, 1, 1, 1, 1, 0, 1, 1, 1], [1, 1, 0, 1, 1, 0, 1, 1, 1, 0]];
-            function lightUp(animated) {
-                floors.forEach((fl, i) => fl.wins.forEach((w, j) => {
-                    if (!PATTERN[i][j]) return;
-                    if (!animated) { w.classList.add('on'); return; }
-                    setTimeout(() => w.classList.add('on'), i * 230 + j * 45);
-                }));
-            }
-            let running = false;
-            function start(isStatic) {
-                if (running) return; running = true;
-                leads.forEach(p => { p.style.strokeDashoffset = 0; });
-                lightUp(!isStatic);
-            }
-            return { start };
-        })();
-
-        function boot() {
-            device.classList.add('is-booted');
-            bms.start(reduce);
-        }
-        if (!reduce && 'IntersectionObserver' in window) {
-            const bio = new IntersectionObserver(e => { if (e[0].isIntersecting) { bio.disconnect(); setTimeout(boot, 300); } }, { threshold: 0.4 });
-            bio.observe(device);
-        } else boot();
 
     })();
 
