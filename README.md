@@ -10,7 +10,6 @@ Sito personale di **Enrico Biasini**, System Integrator presso Team Building S.r
 - **Esperienze**: attività svolte come System Integrator (programmazione KNX, sistemi BMS Schneider Electric, integrazione Modbus, BACnet e DALI, collaudi in campo)
 - **Formazione**: laurea in Informatica (UniPD) e diploma ITI Francesco Severi
 - **Competenze**: building automation, protocolli di campo, informatica
-- **Progetti**: realizzazioni in ambito lavorativo e accademico
 - **Contatti**: LinkedIn ed email
 - **Scarica CV**: curriculum in formato PDF
 
@@ -28,15 +27,14 @@ Sito personale di **Enrico Biasini**, System Integrator presso Team Building S.r
 portfolio/
 ├── index.html
 ├── assets/
-│   ├── knx-logo.png
-│   └── bms-ecostruxure.jpg
+│   └── knx-logo.png
 ├── cv-enrico-biasini.pdf
 └── README.md
 ```
 
 ## Contatti
 
-- LinkedIn: https://www.linkedin.com/in/enrico-biasini-38a989318/
+- LinkedIn: https://www.linkedin.com/in/enricobiasini/
 - Email: enrico.biasini97@gmail.com
 
 ---

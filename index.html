@@ -28,7 +28,7 @@
                         mono: ['JetBrains Mono', 'monospace'],
                     },
                     colors: {
-                        accent: '#5ad8ff',
+                        accent: '#f2f2ee',
                         carbon: {
                             bg: '#07080b',
                             surface: '#0f1014',
@@ -48,8 +48,8 @@
         :root {
             --bg: #07080b;
             --line: #1d1f25;
-            --accent: #5ad8ff;
-            --accent-rgb: 90, 216, 255;
+            --accent: #f2f2ee;
+            --accent-rgb: 242, 242, 238;
             --led: #3ee089;
             --cream: #f2f2ee;
         }
@@ -60,23 +60,6 @@
             color: #f5f5f5;
             overflow-x: hidden;
         }
-
-        /* ---------- Background: grid + glows ---------- */
-        .bg-grid {
-            position: fixed; inset: 0; z-index: -1; pointer-events: none;
-            background-image:
-                linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
-            background-size: 64px 64px;
-            mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 85%);
-            -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 85%);
-        }
-        .bg-glow {
-            position: fixed; z-index: -1; pointer-events: none; border-radius: 50%;
-            filter: blur(90px); opacity: .55;
-        }
-        .bg-glow--a { width: 520px; height: 520px; top: -160px; right: -120px; background: radial-gradient(circle, rgba(var(--accent-rgb), .16), transparent 70%); }
-        .bg-glow--b { width: 460px; height: 460px; top: 40vh; left: -200px; background: radial-gradient(circle, rgba(62, 224, 137, .07), transparent 70%); }
 
         h1, h2, h3, h4, .font-display {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -94,8 +77,7 @@
         #scroll-progress {
             position: fixed; top: 0; left: 0; height: 2px; width: 100%; z-index: 60;
             transform-origin: 0 50%; transform: scaleX(0);
-            background: linear-gradient(90deg, rgba(var(--accent-rgb), .2), var(--accent));
-            box-shadow: 0 0 12px rgba(var(--accent-rgb), .6);
+            background: #f2f2ee;
         }
 
         /* ---------- Nav active state ---------- */
@@ -103,7 +85,6 @@
         .nav-link::before {
             content: ''; position: absolute; left: -10px; top: 50%; width: 4px; height: 4px; margin-top: -2px;
             background: var(--accent); border-radius: 50%; opacity: 0; transform: scale(0); transition: .25s;
-            box-shadow: 0 0 8px var(--accent);
         }
         .nav-link.is-active { color: #fff; }
         .nav-link.is-active::before { opacity: 1; transform: scale(1); }
@@ -150,19 +131,11 @@
         a:hover > .btn-arrow, button:hover > .btn-arrow { transform: translate(2px, -2px); }
         a:hover > .btn-arrow-down { transform: translateY(3px); }
 
-        /* ---------- Hero network canvas ---------- */
-        #hero-net {
-            position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
-            mask-image: radial-gradient(ellipse 80% 90% at 30% 40%, #000 20%, transparent 80%);
-            -webkit-mask-image: radial-gradient(ellipse 80% 90% at 30% 40%, #000 20%, transparent 80%);
-        }
-
         /* ---------- Device card (hero) ---------- */
         .tilt { perspective: 1000px; }
         .device {
             position: relative; overflow: hidden; border-radius: 14px;
             background:
-                radial-gradient(120% 80% at 0% 0%, rgba(var(--accent-rgb), .10), transparent 55%),
                 linear-gradient(160deg, #16181e, #0d0e12 60%);
             border: 1px solid #262931;
             box-shadow: 0 30px 60px -20px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.06);
@@ -175,80 +148,23 @@
         }
         .device__sheen {
             position: absolute; inset: -40%; pointer-events: none; mix-blend-mode: screen;
-            background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.09) 48%, rgba(var(--accent-rgb), .08) 52%, transparent 60%);
+            background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.09) 48%, transparent 60%);
         }
-        .device__scan {
-            position: absolute; left: 0; right: 0; height: 60px; top: -60px; pointer-events: none; opacity: 0;
-            background: linear-gradient(180deg, transparent, rgba(var(--accent-rgb), .18) 70%, rgba(var(--accent-rgb), .9) 100%);
-            filter: drop-shadow(0 0 6px rgba(var(--accent-rgb), .8));
-        }
-        .device.is-booting .device__scan { animation: deviceScan 1.3s cubic-bezier(.5,0,.5,1) forwards; }
-        @keyframes deviceScan {
-            0% { top: -60px; opacity: 1; }
-            90% { opacity: 1; }
-            100% { top: 100%; opacity: 0; }
-        }
-        .led {
-            width: 7px; height: 7px; border-radius: 50%; background: #2a2d34;
-            box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); transition: background .3s, box-shadow .3s;
-        }
-        .led.on { background: var(--led); box-shadow: 0 0 10px var(--led), 0 0 2px var(--led); }
-        .led.on.blink { animation: ledBlink 1.6s steps(1) infinite; }
-        .led.on.amber { background: #ffc24a; box-shadow: 0 0 10px #ffc24a; }
-        @keyframes ledBlink { 0%, 70% { opacity: 1; } 71%, 100% { opacity: .25; } }
-
-        .device__field { opacity: 1; transition: opacity .5s, transform .5s; }
-        .js .device:not(.is-booted) .device__field { opacity: 0; transform: translateY(6px); }
-        .device__field:nth-child(2) { transition-delay: .08s; }
-        .device__field:nth-child(3) { transition-delay: .16s; }
-        .device__field:nth-child(4) { transition-delay: .24s; }
-
-        .stamp {
-            position: absolute; right: 16px; bottom: 12px;
-            border: 1.5px solid var(--led); color: var(--led); border-radius: 6px;
-            padding: 5px 9px; transform: rotate(-8deg);
-            box-shadow: 0 0 18px rgba(62, 224, 137, .25), inset 0 0 12px rgba(62, 224, 137, .15);
-        }
-        .js .device:not(.is-booted) .stamp { opacity: 0; transform: rotate(-8deg) scale(1.8); }
-        .js .device.is-booted .stamp { animation: stampIn .45s cubic-bezier(.2,1.6,.4,1) both; }
-        @keyframes stampIn {
-            0% { opacity: 0; transform: rotate(-8deg) scale(1.8); }
-            100% { opacity: 1; transform: rotate(-8deg) scale(1); }
-        }
-        .chip::before { left: 33%; right: 33%; top: 0; bottom: 0; border-left: 1px solid rgba(0,0,0,.25); border-right: 1px solid rgba(0,0,0,.25); background: transparent; }
-        .chip::after { top: 50%; left: 0; right: 0; height: 1px; }
-
 
         /* ---------- Isometric building card ---------- */
         .iso-wrap { aspect-ratio: 530 / 380; }
         .iso-wrap svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
         .iso-face { transition: fill .5s, stroke .5s; }
-        .iso-floor.is-sel .iso-face--l { fill: #132a33; stroke: var(--accent); }
-        .iso-floor.is-sel .iso-face--r { fill: #0f222a; stroke: var(--accent); }
         .iso-win { fill: #1b1e25; transition: fill .6s ease, opacity .6s ease; }
         .iso-win.on { fill: #ffd98c; }
         .iso-lead { fill: none; stroke: #3a3e47; stroke-width: 1; transition: stroke-dashoffset 1s cubic-bezier(.2,.7,.2,1), stroke .4s; }
-        .iso-lead.is-sel { stroke: var(--accent); }
         .iso-dot { fill: #5a5e68; transition: fill .4s; }
-        .iso-dot.is-sel { fill: var(--accent); }
         .iso-fan { transform-box: fill-box; transform-origin: center; }
-        .device.is-booted .iso-fan { animation: fanSpin 1.1s linear infinite; }
-        @keyframes fanSpin { to { transform: rotate(360deg); } }
-        .iso-flow { stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 3 11; opacity: 0; fill: none; }
-        .device.is-booted .iso-flow { opacity: .9; animation: isoFlow .9s linear infinite; }
-        @keyframes isoFlow { to { stroke-dashoffset: 14; } }
         .iso-label { position: absolute; transition: opacity .6s, transform .6s; }
         .js .device:not(.is-booted) .iso-label { opacity: 0; transform: translateX(8px); }
         .iso-label__k { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: #68686e; transition: color .4s; }
-        .iso-label.is-sel .iso-label__k { color: var(--accent); }
         .iso-label__v { color: #fff; font-weight: 500; font-size: 13px; line-height: 1.25; margin-top: 2px; }
         @media (min-width: 640px) { .iso-label__v { font-size: 15px; } }
-
-        /* Terminal typing caret */
-        .caret { display: inline-block; width: 7px; height: 14px; background: var(--accent); vertical-align: -2px; margin-left: 2px; animation: caret 1s steps(1) infinite; }
-        @keyframes caret { 50% { opacity: 0; } }
-        .js .term-line { opacity: 0; }
-        .js .term-line.is-typed { opacity: 1; }
 
         /* ---------- Row Inversion on Hover ---------- */
         .task-row {
@@ -274,114 +190,13 @@
         .row-arrow { transition: transform .3s cubic-bezier(.2,.7,.2,1); }
         .task-row:hover .row-arrow { transform: translate(3px, -3px) rotate(0deg); }
 
-        /* KNX logo chip */
-        .knx-chip {
-            display: inline-flex; align-items: center; justify-content: center;
-            background: transparent;
-            transition: transform .3s cubic-bezier(.2,.7,.2,1), filter .3s;
-        }
-        .knx-chip img { display: block; height: 20px; width: auto; filter: drop-shadow(0 0 10px rgba(var(--accent-rgb), .12)); }
-        .task-row:hover .knx-chip { transform: translateY(-1px); }
-        .task-row:hover .knx-chip img { filter: none; }
-
-        /* ---------- BMS photo (project card) ---------- */
-        .shot {
-            position: relative; overflow: hidden; border: 1px solid #23262d; border-radius: 4px;
-            aspect-ratio: 16 / 10; background: #0b0c0f; margin-left: 0; margin-right: 0;
-        }
-        .shot img {
-            width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block;
-            transform: scale(1.04); filter: saturate(.9) brightness(.92);
-            clip-path: inset(0 0 0 0);
-            transition: clip-path 1.4s cubic-bezier(.5,0,.5,1), transform 1.2s cubic-bezier(.2,.7,.2,1), filter .6s;
-        }
-        .js .shot:not(.is-scanned) img { clip-path: inset(0 0 100% 0); }
-        .spot:hover .shot img { transform: scale(1.09); filter: saturate(1.05) brightness(1); }
-        .shot::after {
-            content: ''; position: absolute; inset: 0; pointer-events: none;
-            background: linear-gradient(180deg, transparent 55%, rgba(7,8,11,.75));
-        }
-        .shot__scan {
-            position: absolute; left: 0; right: 0; height: 2px; top: -4px; z-index: 2; pointer-events: none;
-            background: var(--accent); box-shadow: 0 0 14px 2px rgba(var(--accent-rgb), .7); opacity: 0;
-        }
-        .shot.is-scanned .shot__scan { animation: shotScan 1.4s cubic-bezier(.5,0,.5,1) forwards; }
-        @keyframes shotScan { 0% { top: -4px; opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
-        .shot__tag {
-            position: absolute; left: 12px; bottom: 12px; z-index: 3;
-            display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px;
-            background: rgba(7,8,11,.7); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.12); color: #d4d4d8;
-        }
-
-        /* Hover preview that follows the cursor (row 02) */
-        .hover-preview {
-            position: fixed; left: 0; top: 0; z-index: 45; width: 260px; pointer-events: none;
-            border-radius: 6px; overflow: hidden; border: 1px solid rgba(255,255,255,.12);
-            box-shadow: 0 30px 60px -15px rgba(0,0,0,.85);
-            opacity: 0; transform: translate3d(-9999px, 0, 0);
-            transition: opacity .25s ease;
-        }
-        .hover-preview.is-on { opacity: 1; }
-        .hover-preview img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 
         /* ---------- Spotlight cards ---------- */
         .spot {
             position: relative; isolation: isolate;
             transition: border-color .3s, transform .5s cubic-bezier(.2,.7,.2,1);
         }
-        .spot::after {
-            content: ''; position: absolute; inset: -1px; z-index: -1; pointer-events: none; opacity: 0;
-            transition: opacity .35s;
-            background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--accent-rgb), .09), transparent 45%);
-        }
-        .spot:hover::after { opacity: 1; }
         .spot:hover { border-color: #34373f !important; }
-
-        /* ---------- Competenze: bus + modules ---------- */
-        .bus { position: relative; height: 56px; margin-bottom: 0; }
-        .bus__line {
-            position: absolute; left: 0; right: 0; top: 18px; height: 1px;
-            background: linear-gradient(90deg, transparent, #2a2d34 8%, #2a2d34 92%, transparent);
-        }
-        .bus__pulse {
-            position: absolute; top: 18px; height: 1px; width: 140px; left: -140px; opacity: 0;
-            background: linear-gradient(90deg, transparent, var(--accent));
-            box-shadow: 0 0 10px var(--accent);
-        }
-        .bus.is-live .bus__pulse { animation: busRun 3.2s cubic-bezier(.45,0,.55,1) infinite; }
-        .bus.is-live .bus__pulse:nth-child(3) { animation-delay: 1.6s; }
-        @keyframes busRun {
-            0% { left: -140px; opacity: 0; }
-            10% { opacity: 1; }
-            90% { opacity: 1; }
-            100% { left: 100%; opacity: 0; }
-        }
-        .bus__label {
-            position: absolute; left: 0; top: 0; background: var(--bg); padding-right: 10px;
-        }
-        .drop {
-            position: absolute; top: 18px; width: 1px; height: 38px; background: #2a2d34; overflow: hidden;
-        }
-        .drop::after {
-            content: ''; position: absolute; left: 0; width: 1px; height: 16px; top: -16px;
-            background: linear-gradient(180deg, transparent, var(--accent));
-            box-shadow: 0 0 8px var(--accent);
-        }
-        .bus.is-live .drop::after { animation: dropRun 3.2s ease-in infinite; animation-delay: var(--dd, 0s); }
-        @keyframes dropRun { 0% { top: -16px; } 30%, 100% { top: 40px; } }
-        .drop__pad { position: absolute; width: 9px; height: 5px; border-radius: 2px; background: #2a2d34; top: 53px; margin-left: -4px; transition: background .4s, box-shadow .4s; }
-        .bus.is-live .drop__pad { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
-
-        .mod-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 999px; border: 1px solid #2a2d34; color: #8e8e96; transition: color .4s, border-color .4s, background .4s; }
-        .mod-badge .led { width: 6px; height: 6px; }
-        .mod-badge.is-loaded { color: var(--led); border-color: rgba(62, 224, 137, .35); background: rgba(62, 224, 137, .06); }
-        .mod-bar { height: 2px; background: #1d1f25; overflow: hidden; border-radius: 2px; }
-        .mod-bar > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, rgba(var(--accent-rgb), .4), var(--accent)); transition: width 1.1s cubic-bezier(.2,.7,.2,1); }
-        .module.is-loaded .mod-bar > span { width: 100%; }
-
-        /* ---------- Count up ---------- */
-        .stat-cell { transition: background .3s; }
-        .stat-cell:hover { background: #121318; }
 
         /* ---------- Floating contact button ---------- */
         #fab { transition: transform .4s cubic-bezier(.2,.7,.2,1), opacity .3s; }
@@ -400,19 +215,12 @@
         /* ---------- Reduced motion ---------- */
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; }
-            .js .reveal, .js .line-mask > span, .js .device__field, .js .term-line { opacity: 1 !important; transform: none !important; filter: none !important; }
-            .js .device .stamp { opacity: 1 !important; transform: rotate(-8deg) !important; }
-            #hero-net { display: none; }
-            .js .shot:not(.is-scanned) img { clip-path: none; }
-            .hover-preview { display: none; }
+            .js .reveal, .js .line-mask > span { opacity: 1 !important; transform: none !important; filter: none !important; }
         }
     </style>
 </head>
 <body class="antialiased selection:bg-[#f2f2ee] selection:text-[#0a0a0a]">
 
-    <div class="bg-grid" aria-hidden="true"></div>
-    <div class="bg-glow bg-glow--a" aria-hidden="true"></div>
-    <div class="bg-glow bg-glow--b" aria-hidden="true"></div>
     <div id="scroll-progress" aria-hidden="true"></div>
 
     <!-- Toast Notification -->
@@ -438,14 +246,12 @@
                 <a href="#esperienze" class="nav-link hover:text-white">ESPERIENZE</a>
                 <a href="#formazione" class="nav-link hover:text-white">FORMAZIONE</a>
                 <a href="#competenze" class="nav-link hover:text-white">COMPETENZE</a>
-                <a href="#progetti" class="nav-link hover:text-white">PROGETTI</a>
                 <a href="#contatti" class="nav-link hover:text-white">CONTATTI</a>
             </nav>
 
             <!-- Right: Live Clock + LinkedIn -->
             <div class="flex items-center gap-3 sm:gap-4">
                 <div class="hidden sm:flex items-center gap-2 font-mono-label text-[11px] text-[#8e8e96]">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]"></span>
                     <span>PADOVA</span>
                     <span id="live-clock" class="text-[#d4d4d8] tabular-nums">--:--:--</span>
                 </div>
@@ -469,26 +275,10 @@
                 <a href="#esperienze" class="py-2.5 border-b border-[#1d1f25] flex justify-between text-[#d4d4d8]"><span>02 · Esperienze</span><span>→</span></a>
                 <a href="#formazione" class="py-2.5 border-b border-[#1d1f25] flex justify-between text-[#d4d4d8]"><span>03 · Formazione</span><span>→</span></a>
                 <a href="#competenze" class="py-2.5 border-b border-[#1d1f25] flex justify-between text-[#d4d4d8]"><span>04 · Competenze</span><span>→</span></a>
-                <a href="#progetti" class="py-2.5 border-b border-[#1d1f25] flex justify-between text-[#d4d4d8]"><span>05 · Progetti</span><span>→</span></a>
-                <a href="#contatti" class="py-2.5 flex justify-between text-[#d4d4d8]"><span>06 · Contatti</span><span>→</span></a>
+                <a href="#contatti" class="py-2.5 flex justify-between text-[#d4d4d8]"><span>05 · Contatti</span><span>→</span></a>
             </nav>
         </div>
 
-        <!-- Sub-header Technical Strip -->
-        <div class="border-t border-[#1d1f25] bg-[#07080b]/60">
-            <div class="max-w-[1400px] mx-auto px-4 sm:px-8 py-2.5 grid grid-cols-1 sm:grid-cols-3 items-center gap-2 font-mono-label text-[10px] uppercase text-[#68686e]">
-                <div class="flex items-center gap-2">
-                    <span>BUILDING AUTOMATION &amp; IT</span>
-                    <span class="text-[#d4d4d8] font-medium">• PADOVA</span>
-                </div>
-                <div class="hidden sm:block sm:text-center text-[#8e8e96]">
-                    SYSTEM INTEGRATOR &amp; DEVELOPER
-                </div>
-                <div class="hidden sm:block sm:text-right">
-                    <a href="#esperienze" class="hover:text-white transition">TEAM BUILDING SRL • UNIPD ↗</a>
-                </div>
-            </div>
-        </div>
     </header>
 
     <main>
@@ -498,12 +288,9 @@
 
                 <!-- Left Column (7 cols) -->
                 <div class="lg:col-span-7 px-4 sm:px-8 py-14 sm:py-20 lg:py-24 lg:border-r border-[#1d1f25] flex flex-col justify-between relative overflow-hidden">
-                    <canvas id="hero-net" aria-hidden="true"></canvas>
-
                     <div class="relative">
                         <!-- Small Mono Label -->
                         <div class="flex items-center gap-2 font-mono-label text-[11px] uppercase text-[#8e8e96] mb-6">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] shadow-[0_0_8px_var(--accent)]"></span>
                             <span data-decode>SYSTEM INTEGRATOR • BMS • KNX • INFORMATICA UNIPD</span>
                         </div>
 
@@ -515,12 +302,12 @@
 
                         <!-- Presentation Paragraph -->
                         <p class="reveal mt-7 text-base sm:text-lg text-[#9a9aa2] max-w-2xl leading-relaxed font-normal" style="--d:350ms">
-                            Ho 21 anni, lavoro come <strong class="text-white font-semibold">System Integrator</strong> presso <strong class="text-white font-semibold">Team Building S.r.l.</strong> a Padova e frequento il terzo anno di <strong class="text-white font-semibold">Informatica</strong> all’Università degli Studi di Padova. Unisco lo sviluppo software alla gestione e integrazione di edifici intelligenti.
+                            Ho 21 anni, lavoro come <strong class="text-white font-semibold">System Integrator</strong> presso <strong class="text-white font-semibold">Team Building S.r.l.</strong> a Padova e frequento il terzo anno di <strong class="text-white font-semibold">Informatica</strong> all’Università degli Studi di Padova. Mi occupo di programmazione KNX, supervisione BMS Schneider Electric e integrazione di dispositivi Modbus, BACnet e DALI.
                         </p>
 
                         <!-- Action Buttons -->
                         <div class="reveal mt-9 flex flex-wrap items-center gap-3.5" style="--d:480ms">
-                            <a href="#esperienze" class="font-mono-label text-[11px] uppercase px-5 py-3.5 bg-[#f2f2ee] text-[#0a0a0a] font-semibold hover:bg-white hover:shadow-[0_0_30px_-6px_rgba(90,216,255,.6)] transition flex items-center gap-2">
+                            <a href="#esperienze" class="font-mono-label text-[11px] uppercase px-5 py-3.5 bg-[#f2f2ee] text-[#0a0a0a] font-semibold hover:bg-white transition flex items-center gap-2">
                                 <span>ESPLORA ESPERIENZE</span>
                                 <span class="btn-arrow btn-arrow-down">↓</span>
                             </a>
@@ -534,29 +321,10 @@
                             </a>
                         </div>
                     </div>
-
-                    <!-- Quick Icon Links Row -->
-                    <div class="reveal relative mt-14 pt-8 border-t border-[#1d1f25]/60" style="--d:600ms">
-                        <div class="font-mono-label text-[10px] uppercase text-[#68686e] mb-3">RIFERIMENTI RAPIDI</div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <a href="https://www.linkedin.com/in/enricobiasini/" target="_blank" rel="noopener noreferrer" title="LinkedIn" class="w-10 h-10 border border-[#242428] bg-[#0f0f11] hover:border-white hover:bg-[#f2f2ee] hover:text-[#0a0a0a] transition flex items-center justify-center text-xs font-mono-label font-semibold">
-                                in
-                            </a>
-                            <button onclick="copyEmailAddress()" title="Copia Email" aria-label="Copia indirizzo email" class="w-10 h-10 border border-[#242428] bg-[#0f0f11] hover:border-white hover:bg-[#f2f2ee] hover:text-[#0a0a0a] transition flex items-center justify-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
-                            </button>
-                            <a href="#esperienze" title="BMS &amp; Automazione" class="w-10 h-10 border border-[#242428] bg-[#0f0f11] hover:border-white hover:bg-[#f2f2ee] hover:text-[#0a0a0a] transition flex items-center justify-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4"><path d="M12 20v2"></path><path d="M12 2v2"></path><path d="M17 20v2"></path><path d="M17 2v2"></path><path d="M2 12h2"></path><path d="M2 17h2"></path><path d="M2 7h2"></path><path d="M20 12h2"></path><path d="M20 17h2"></path><path d="M20 7h2"></path><path d="M7 20v2"></path><path d="M7 2v2"></path><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="8" y="8" width="8" height="8" rx="1"></rect></svg>
-                            </a>
-                            <a href="#formazione" title="Informatica UniPD" class="w-10 h-10 border border-[#242428] bg-[#0f0f11] hover:border-white hover:bg-[#f2f2ee] hover:text-[#0a0a0a] transition flex items-center justify-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg>
-                            </a>
-                        </div>
-                    </div>
                 </div>
 
-                <!-- Right Column (5 cols): Device card + terminal -->
-                <div class="lg:col-span-5 px-4 sm:px-8 py-14 sm:py-20 lg:py-24 bg-[#0b0c0f]/80 relative overflow-hidden flex flex-col justify-between gap-10 min-h-[380px]">
+                <!-- Right Column (5 cols): profile card -->
+                <div class="lg:col-span-5 px-4 sm:px-8 py-14 sm:py-20 lg:py-24 bg-[#0b0c0f]/80 relative overflow-hidden flex flex-col justify-center">
 
                     <!-- Giant Subtle 'B' Watermark -->
                     <div aria-hidden="true" class="pointer-events-none select-none absolute -right-6 bottom-6 font-display font-extrabold text-[240px] leading-none text-white/[0.03]">
@@ -565,25 +333,15 @@
 
                     <!-- Building profile card (isometric) -->
                     <div class="relative z-10">
-                        <div class="flex items-center justify-between font-mono-label text-[10px] uppercase text-[#68686e] mb-3">
-                            <span>// SCHEDA PROFILO</span>
-                            <span class="hidden sm:inline text-[#8e8e96]">BUILDING AUTOMATION</span>
-                        </div>
                         <div class="tilt" data-tilt>
                             <div class="device p-5 sm:p-6" id="device" role="img" aria-label="Enrico Biasini — System Integrator presso Team Building Srl, studente di Informatica all'Università di Padova, sede Padova">
                                 <div class="device__pattern" aria-hidden="true"></div>
                                 <div class="device__sheen" data-sheen aria-hidden="true"></div>
-                                <div class="device__scan" aria-hidden="true"></div>
 
                                 <div class="relative flex items-start justify-between gap-4" aria-hidden="true">
                                     <div>
                                         <div class="font-mono-label text-[9px] uppercase text-[#68686e]">SYSTEM INTEGRATOR · BMS · KNX</div>
                                         <div class="font-display font-bold text-2xl sm:text-[28px] text-white leading-tight mt-1.5">Enrico Biasini</div>
-                                    </div>
-                                    <div class="flex items-center gap-3 font-mono-label text-[9px] uppercase text-[#68686e]">
-                                        <div class="flex flex-col items-center gap-1"><span class="led" data-led="0"></span>PWR</div>
-                                        <div class="flex flex-col items-center gap-1"><span class="led" data-led="1"></span>RUN</div>
-                                        <div class="flex flex-col items-center gap-1"><span class="led" data-led="2"></span>BUS</div>
                                     </div>
                                 </div>
 
@@ -594,27 +352,7 @@
                                 <div class="relative flex items-center justify-between gap-3 pt-3 border-t border-white/[0.06]" aria-hidden="true">
                                     <span class="font-mono-label text-[9px] uppercase text-[#68686e]">KNX · BACNET · MODBUS · DALI</span>
                                 </div>
-
-                                <div class="stamp font-mono-label text-[10px] uppercase font-semibold">● OPERATIVO</div>
                             </div>
-                        </div>
-                    </div>
-
-                    <!-- Terminal Output Lines -->
-                    <div class="relative z-10">
-                        <div class="font-mono text-xs sm:text-[13px] space-y-2 leading-relaxed" id="terminal">
-                            <div class="term-line text-[#787880]"><span class="text-[#52525b]">&gt;</span> <span data-type>whoami</span></div>
-                            <div class="term-line text-white font-semibold"><span class="text-[#52525b]">&gt;</span> <span data-type>Enrico Biasini</span></div>
-                            <div class="term-line text-[#9a9aa2]"><span class="text-[#52525b]">&gt;</span> role <span class="text-white font-medium" data-type>system integrator @ Team Building Srl</span></div>
-                            <div class="term-line text-[#9a9aa2]"><span class="text-[#52525b]">&gt;</span> study <span class="text-white font-medium" data-type>informatica (3° anno) @ UniPD</span></div>
-                            <div class="term-line text-[#9a9aa2]"><span class="text-[#52525b]">&gt;</span> diploma <span class="text-white font-medium" data-type>ITI Francesco Severi • Padova</span></div>
-                            <div class="term-line text-[#9a9aa2]"><span class="text-[#52525b]">&gt;</span> mail <span class="text-white font-medium" data-type>enrico.biasini97@gmail.com</span><span class="caret" id="caret"></span></div>
-                        </div>
-
-                        <!-- Bottom Terminal Footer Line -->
-                        <div class="pt-4 mt-8 border-t border-[#1d1f25] flex items-center justify-between font-mono-label text-[10px] uppercase text-[#68686e]">
-                            <span>// TERMINAL</span>
-                            <span>V.2026</span>
                         </div>
                     </div>
                 </div>
@@ -625,7 +363,7 @@
             <div class="marquee-wrap border-t border-[#1d1f25] bg-[#07080b] py-3.5 overflow-hidden">
                 <div class="animate-marquee flex items-center gap-10">
                     <div class="flex items-center gap-10 shrink-0 font-mono-label text-[11px] uppercase">
-                        <span class="text-[#68686e]">FOCUS OPERATIVO</span>
+                        <span class="text-[#68686e]">DOMOTICA</span>
                         <span class="text-white font-semibold">PROGRAMMAZIONE KNX</span>
                         <span class="text-accent">◆</span>
                         <span class="text-[#68686e]">SUPERVISIONE</span>
@@ -646,7 +384,7 @@
                     </div>
                     <!-- Duplicate for seamless loop -->
                     <div class="flex items-center gap-10 shrink-0 font-mono-label text-[11px] uppercase" aria-hidden="true">
-                        <span class="text-[#68686e]">FOCUS OPERATIVO</span>
+                        <span class="text-[#68686e]">DOMOTICA</span>
                         <span class="text-white font-semibold">PROGRAMMAZIONE KNX</span>
                         <span class="text-accent">◆</span>
                         <span class="text-[#68686e]">SUPERVISIONE</span>
@@ -681,7 +419,7 @@
                     </div>
                     <div class="md:col-span-8">
                         <h2 class="reveal font-display font-extrabold text-3xl sm:text-5xl text-white leading-tight">
-                            Tra impianti reali e codice.
+                            Lavoro e studio in parallelo.
                         </h2>
                     </div>
                 </div>
@@ -689,40 +427,20 @@
                 <!-- Editorial Profile Card -->
                 <div class="reveal spot border border-[#1d1f25] bg-[#0f1014] p-7 sm:p-12">
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-6 mb-7 border-b border-[#1d1f25]">
-                        <span class="font-display font-bold text-xl text-white">Enrico Biasini · 21 Anni</span>
+                        <span class="font-display font-bold text-xl text-white">Enrico Biasini</span>
                         <span class="font-mono-label text-[11px] uppercase text-[#8e8e96]">PADOVA, ITALIA</span>
                     </div>
 
                     <div class="space-y-5 text-base sm:text-lg text-[#b4b4bc] leading-relaxed max-w-4xl">
                         <p>
-                            Mi chiamo <strong class="text-white font-semibold">Enrico Biasini</strong>, ho 21 anni e vivo a Padova. Dopo aver conseguito il diploma in <strong class="text-white font-semibold">Informatica e Telecomunicazioni</strong> presso l’Istituto Tecnico Industriale <strong class="text-white font-semibold">Francesco Severi</strong> di Padova, ho scelto di portare avanti in parallelo sia il percorso professionale sul campo sia gli studi universitari.
+                            Mi chiamo <strong class="text-white font-semibold">Enrico Biasini</strong>, vivo a Padova. Dopo aver conseguito il diploma in <strong class="text-white font-semibold">Informatica e Telecomunicazioni</strong> presso l’Istituto Tecnico Industriale <strong class="text-white font-semibold">Francesco Severi</strong> di Padova, ho scelto di portare avanti in parallelo sia il percorso professionale sul campo sia gli studi universitari.
                         </p>
                         <p>
                             Attualmente lavoro presso l’azienda <strong class="text-white font-semibold">Team Building S.r.l.</strong> a Padova come <strong class="text-white font-semibold">System Integrator</strong>, dove mi occupo dello sviluppo di sistemi BMS Schneider Electric, programmazione di domotica KNX, progettazione di interfacce grafiche di supervisione, collaudi in campo e integrazione di dispositivi tramite protocolli Modbus, BACnet e DALI.
                         </p>
                         <p>
-                            Nel frattempo frequento il <strong class="text-white font-semibold">terzo anno del corso di Laurea in Informatica</strong> presso l’<strong class="text-white font-semibold">Università degli Studi di Padova (UniPD)</strong>, coniugando l’approccio rigoroso dell’informatica con le esigenze concrete degli impianti tecnologici moderni.
+                            Nel frattempo frequento il <strong class="text-white font-semibold">terzo anno del corso di Laurea in Informatica</strong> presso l’<strong class="text-white font-semibold">Università degli Studi di Padova (UniPD)</strong>.
                         </p>
-                    </div>
-                </div>
-
-                <!-- Stats strip -->
-                <div class="grid grid-cols-2 lg:grid-cols-4 border-l border-t border-[#1d1f25] mt-6" data-stagger>
-                    <div class="stat-cell reveal border-r border-b border-[#1d1f25] p-6">
-                        <div class="font-display font-extrabold text-4xl sm:text-5xl text-white tabular-nums"><span data-count="21">21</span></div>
-                        <div class="font-mono-label text-[10px] uppercase text-[#68686e] mt-2">ANNI · PADOVA</div>
-                    </div>
-                    <div class="stat-cell reveal border-r border-b border-[#1d1f25] p-6">
-                        <div class="font-display font-extrabold text-4xl sm:text-5xl text-white tabular-nums"><span data-count="3">3</span>°</div>
-                        <div class="font-mono-label text-[10px] uppercase text-[#68686e] mt-2">ANNO INFORMATICA UNIPD</div>
-                    </div>
-                    <div class="stat-cell reveal border-r border-b border-[#1d1f25] p-6">
-                        <div class="font-display font-extrabold text-4xl sm:text-5xl text-white tabular-nums"><span data-count="4">4</span></div>
-                        <div class="font-mono-label text-[10px] uppercase text-[#68686e] mt-2">PROTOCOLLI DI CAMPO</div>
-                    </div>
-                    <div class="stat-cell reveal border-r border-b border-[#1d1f25] p-6">
-                        <div class="font-display font-extrabold text-4xl sm:text-5xl text-white tabular-nums"><span data-count="7">7</span></div>
-                        <div class="font-mono-label text-[10px] uppercase text-[#68686e] mt-2">AREE DI ATTIVITÀ</div>
                     </div>
                 </div>
 
@@ -753,18 +471,18 @@
                             Team Building S.r.l.
                         </h3>
                         <span class="font-mono-label text-[11px] uppercase text-[#9a9aa2] flex items-center gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] animate-pulse"></span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                             SYSTEM INTEGRATOR • ATTUALE
                         </span>
                     </div>
 
                     <p class="text-base sm:text-xl text-[#d4d4d8] leading-relaxed max-w-3xl mb-8">
-                        Progettazione software, configurazione, messa in servizio e supervisione di impianti di Building Automation e domotica avanzata a Padova. Dalla logica di controllo fino all'acquisizione dei dispositivi in campo e al supporto diretto al cliente.
+                        Lavoro su commesse BMS per edifici residenziali, strutture della pubblica amministrazione e capannoni: dalla programmazione e configurazione alla messa in servizio, al collaudo in campo e al supporto al cliente.
                     </p>
 
                     <div class="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-[#1d1f25] font-mono-label text-[10px] uppercase text-[#8e8e96]">
                         <span>SEDE OPERATIVA: PADOVA (PD)</span>
-                        <span>SETTORE: BUILDING AUTOMATION &amp; SYSTEM INTEGRATION ↗</span>
+                        <span class="flex items-center gap-2.5"><img src="assets/knx-logo.png" alt="KNX" width="34" height="16" class="h-4 w-auto">AZIENDA KNX PARTNER</span>
                     </div>
                 </div>
 
@@ -774,13 +492,10 @@
                     <!-- Row 01 -->
                     <div class="reveal task-row py-6 px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 items-center gap-4">
                         <div class="md:col-span-1 font-mono-label text-xs text-[#68686e] row-number">01</div>
-                        <div class="md:col-span-4 flex items-center gap-3 flex-wrap">
+                        <div class="md:col-span-4">
                             <h4 class="font-display font-bold text-lg sm:text-xl leading-snug">
                                 Programmazione KNX e Automazione
                             </h4>
-                            <span class="knx-chip" title="Standard KNX">
-                                <img src="assets/knx-logo.png" alt="Logo KNX" width="38" height="18">
-                            </span>
                         </div>
                         <div class="md:col-span-5">
                             <p class="text-xs sm:text-sm text-[#9a9aa2] row-desc leading-relaxed">
@@ -789,12 +504,11 @@
                         </div>
                         <div class="md:col-span-2 flex items-center justify-between md:justify-end gap-4">
                             <span class="font-mono-label text-[10px] uppercase text-[#787880] row-tag">DOMOTICA &amp; LOGICA</span>
-                            <span class="text-xs text-[#787880] row-arrow">↗</span>
                         </div>
                     </div>
 
                     <!-- Row 02 -->
-                    <div data-preview="assets/bms-ecostruxure.jpg" class="reveal task-row py-6 px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 items-center gap-4">
+                    <div class="reveal task-row py-6 px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 items-center gap-4">
                         <div class="md:col-span-1 font-mono-label text-xs text-[#68686e] row-number">02</div>
                         <div class="md:col-span-4">
                             <h4 class="font-display font-bold text-lg sm:text-xl leading-snug">
@@ -803,12 +517,11 @@
                         </div>
                         <div class="md:col-span-5">
                             <p class="text-xs sm:text-sm text-[#9a9aa2] row-desc leading-relaxed">
-                                Sviluppo di sistemi di supervisione BMS Schneider Electric e creazione di interfacce grafiche HMI intuitive.
+                                Sviluppo di sistemi di supervisione BMS Schneider Electric e creazione di interfacce grafiche HMI.
                             </p>
                         </div>
                         <div class="md:col-span-2 flex items-center justify-between md:justify-end gap-4">
                             <span class="font-mono-label text-[10px] uppercase text-[#787880] row-tag">SUPERVISIONE BMS</span>
-                            <span class="text-xs text-[#787880] row-arrow">↗</span>
                         </div>
                     </div>
 
@@ -826,8 +539,7 @@
                             </p>
                         </div>
                         <div class="md:col-span-2 flex items-center justify-between md:justify-end gap-4">
-                            <span class="font-mono-label text-[10px] uppercase text-[#787880] row-tag">COMMISSIONING</span>
-                            <span class="text-xs text-[#787880] row-arrow">↗</span>
+                            <span class="font-mono-label text-[10px] uppercase text-[#787880] row-tag">MESSA IN SERVIZIO</span>
                         </div>
                     </div>
 
@@ -845,8 +557,7 @@
                             </p>
                         </div>
                         <div class="md:col-span-2 flex items-center justify-between md:justify-end gap-4">
-                            <span class="font-mono-label text-[10px] uppercase text-[#787880] row-tag">FIELD TESTING</span>
-                            <span class="text-xs text-[#787880] row-arrow">↗</span>
+                            <span class="font-mono-label text-[10px] uppercase text-[#787880] row-tag">COLLAUDO</span>
                         </div>
                     </div>
 
@@ -865,7 +576,6 @@
                         </div>
                         <div class="md:col-span-2 flex items-center justify-between md:justify-end gap-4">
                             <span class="font-mono-label text-[10px] uppercase text-[#787880] row-tag">MODBUS • BACNET • DALI</span>
-                            <span class="text-xs text-[#787880] row-arrow">↗</span>
                         </div>
                     </div>
 
@@ -883,8 +593,7 @@
                             </p>
                         </div>
                         <div class="md:col-span-2 flex items-center justify-between md:justify-end gap-4">
-                            <span class="font-mono-label text-[10px] uppercase text-[#787880] row-tag">TROUBLESHOOTING</span>
-                            <span class="text-xs text-[#787880] row-arrow">↗</span>
+                            <span class="font-mono-label text-[10px] uppercase text-[#787880] row-tag">ASSISTENZA</span>
                         </div>
                     </div>
 
@@ -898,12 +607,11 @@
                         </div>
                         <div class="md:col-span-5">
                             <p class="text-xs sm:text-sm text-[#9a9aa2] row-desc leading-relaxed">
-                                Redazione di documentazione tecnica e manuali operatori chiari per la gestione degli impianti.
+                                Redazione di documentazione tecnica e manuali operatori per la gestione degli impianti.
                             </p>
                         </div>
                         <div class="md:col-span-2 flex items-center justify-between md:justify-end gap-4">
                             <span class="font-mono-label text-[10px] uppercase text-[#787880] row-tag">DOCUMENTAZIONE</span>
-                            <span class="text-xs text-[#787880] row-arrow">↗</span>
                         </div>
                     </div>
 
@@ -937,7 +645,7 @@
                             <div class="flex items-center justify-between gap-4 mb-10">
                                 <span class="font-mono-label text-xs text-[#68686e]">01</span>
                                 <span class="font-mono-label text-[10px] uppercase px-2.5 py-1 bg-[#f2f2ee] text-[#0a0a0a] font-semibold flex items-center gap-1.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                                     3° ANNO IN CORSO
                                 </span>
                             </div>
@@ -950,18 +658,11 @@
                                 Corso di Laurea Triennale in Informatica. Approfondimento di programmazione, algoritmi e strutture dati, architettura degli elaboratori, reti di calcolatori, basi di dati e ingegneria del software.
                             </p>
 
-                            <!-- Progress: year 3 of 3 -->
-                            <div class="mt-7">
-                                <div class="flex justify-between font-mono-label text-[9px] uppercase text-[#68686e] mb-2">
-                                    <span>1° ANNO</span><span>2° ANNO</span><span class="text-accent">3° ANNO</span>
-                                </div>
-                                <div class="mod-bar" data-progress><span style="width:0"></span></div>
-                            </div>
                         </div>
 
                         <div class="mt-10 pt-5 border-t border-[#1d1f25] flex items-center justify-between font-mono-label text-[10px] uppercase text-[#d4d4d8]">
                             <span>LAUREA IN INFORMATICA</span>
-                            <span>PADOVA ↗</span>
+                            <span>PADOVA</span>
                         </div>
                     </div>
 
@@ -980,13 +681,13 @@
                             </h3>
 
                             <p class="text-sm sm:text-base text-[#9a9aa2] leading-relaxed">
-                                Diploma di Istituto Tecnico Industriale ad indirizzo Informatica e Telecomunicazioni. Solida formazione tecnica su sistemi, reti, elettronica digitale, protocolli di comunicazione e sviluppo software.
+                                Diploma di Istituto Tecnico Industriale ad indirizzo Informatica e Telecomunicazioni. Formazione tecnica su sistemi, reti, elettronica digitale, protocolli di comunicazione e sviluppo software.
                             </p>
                         </div>
 
                         <div class="mt-10 pt-5 border-t border-[#1d1f25] flex items-center justify-between font-mono-label text-[10px] uppercase text-[#d4d4d8]">
                             <span>INFORMATICA E TELECOMUNICAZIONI</span>
-                            <span>PADOVA ↗</span>
+                            <span>PADOVA</span>
                         </div>
                     </div>
 
@@ -1012,33 +713,17 @@
                     </div>
                 </div>
 
-                <!-- Bus line (desktop) -->
-                <div class="bus hidden md:block" id="bus" aria-hidden="true">
-                    <div class="bus__line"></div>
-                    <div class="bus__pulse"></div>
-                    <div class="bus__pulse"></div>
-                    <span class="bus__label font-mono-label text-[9px] uppercase text-[#68686e]">BUS · LINEA 1.1</span>
-                    <div class="drop" style="left:16.66%; --dd:.55s"></div><div class="drop__pad" style="left:16.66%"></div>
-                    <div class="drop" style="left:50%; --dd:1.3s"></div><div class="drop__pad" style="left:50%"></div>
-                    <div class="drop" style="left:83.33%; --dd:2.05s"></div><div class="drop__pad" style="left:83.33%"></div>
-                </div>
-
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="modules" data-stagger>
 
                     <!-- Skill Group 01 -->
                     <div class="reveal spot module border border-[#1d1f25] bg-[#0f1014] p-7 sm:p-8 flex flex-col justify-between">
                         <div>
-                            <div class="flex items-center justify-between mb-6">
-                                <span class="font-mono-label text-xs text-[#68686e]">MOD 01</span>
-                                <span class="mod-badge font-mono-label text-[9px] uppercase"><span class="led"></span><span class="mod-state">IN ATTESA</span></span>
-                            </div>
-                            <div class="mod-bar mb-6"><span></span></div>
-                            <div class="font-mono-label text-[10px] uppercase text-[#8e8e96] mb-2">AUTOMATION</div>
+                            <div class="font-mono-label text-[10px] uppercase text-[#8e8e96] mb-2">AUTOMAZIONE</div>
                             <h3 class="font-display font-bold text-xl text-white mb-3">
                                 Building Automation &amp; BMS
                             </h3>
                             <p class="text-sm text-[#9a9aa2] leading-relaxed mb-6">
-                                Sviluppo logiche di automazione, supervisione impianti tecnologici e realizzazione di pagine grafiche HMI.
+                                Logiche di automazione e pagine grafiche di supervisione, sviluppate su commesse per edifici residenziali, strutture pubbliche e capannoni.
                             </p>
                         </div>
                         <div class="flex flex-wrap gap-2 pt-5 border-t border-[#1d1f25]">
@@ -1051,15 +736,7 @@
                     <!-- Skill Group 02 -->
                     <div class="reveal spot module border border-[#1d1f25] bg-[#0f1014] p-7 sm:p-8 flex flex-col justify-between">
                         <div>
-                            <div class="flex items-center justify-between mb-6">
-                                <span class="font-mono-label text-xs text-[#68686e]">MOD 02</span>
-                                <span class="mod-badge font-mono-label text-[9px] uppercase"><span class="led"></span><span class="mod-state">IN ATTESA</span></span>
-                            </div>
-                            <div class="mod-bar mb-6"><span></span></div>
-                            <div class="flex items-center justify-between gap-3 mb-2">
-                                <span class="font-mono-label text-[10px] uppercase text-[#8e8e96]">KNX &amp; FIELD BUS</span>
-                                <span class="knx-chip" title="Standard KNX"><img src="assets/knx-logo.png" alt="Logo KNX" width="38" height="18"></span>
-                            </div>
+                            <div class="font-mono-label text-[10px] uppercase text-[#8e8e96] mb-2">KNX E BUS DI CAMPO</div>
                             <h3 class="font-display font-bold text-xl text-white mb-3">
                                 Domotica, Protocolli &amp; Integrazione
                             </h3>
@@ -1078,12 +755,7 @@
                     <!-- Skill Group 03 -->
                     <div class="reveal spot module border border-[#1d1f25] bg-[#0f1014] p-7 sm:p-8 flex flex-col justify-between">
                         <div>
-                            <div class="flex items-center justify-between mb-6">
-                                <span class="font-mono-label text-xs text-[#68686e]">MOD 03</span>
-                                <span class="mod-badge font-mono-label text-[9px] uppercase"><span class="led"></span><span class="mod-state">IN ATTESA</span></span>
-                            </div>
-                            <div class="mod-bar mb-6"><span></span></div>
-                            <div class="font-mono-label text-[10px] uppercase text-[#8e8e96] mb-2">CODE</div>
+                            <div class="font-mono-label text-[10px] uppercase text-[#8e8e96] mb-2">SVILUPPO SOFTWARE</div>
                             <h3 class="font-display font-bold text-xl text-white mb-3">
                                 Programmazione &amp; Reti
                             </h3>
@@ -1106,89 +778,7 @@
             </div>
         </section>
 
-        <!-- ================= 05 - PROGETTI ================= -->
-        <section id="progetti" class="py-20 sm:py-28 border-b border-[#1d1f25]">
-            <div class="max-w-[1140px] mx-auto px-4 sm:px-8">
-
-                <!-- Section Header -->
-                <div class="grid grid-cols-1 md:grid-cols-12 items-baseline gap-4 mb-14">
-                    <div class="md:col-span-4 flex items-center gap-3 font-mono-label text-[11px] uppercase text-[#68686e]">
-                        <span class="w-5 h-[1px] bg-[var(--accent)]"></span>
-                        <span data-decode>05 - PROGETTI</span>
-                    </div>
-                    <div class="md:col-span-8">
-                        <h2 class="reveal font-display font-extrabold text-3xl sm:text-5xl text-white leading-tight">
-                            Progetti e realizzazioni.
-                        </h2>
-                    </div>
-                </div>
-
-                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6" data-stagger>
-
-                    <!-- Project 01 -->
-                    <div class="tilt reveal" data-tilt>
-                        <div class="spot h-full border border-[#1d1f25] bg-[#0f1014] p-8 sm:p-10 flex flex-col justify-between" style="transform-style:preserve-3d">
-                            <div>
-                                <div class="flex items-center justify-between gap-4 mb-10">
-                                    <span class="font-mono-label text-xs text-[#68686e]">01</span>
-                                    <span class="font-mono-label text-[10px] uppercase px-2.5 py-1 bg-[#f2f2ee] text-[#0a0a0a] font-semibold">
-                                        BMS &amp; INTEGRAZIONE
-                                    </span>
-                                </div>
-
-                                <figure class="shot mb-8" data-shot>
-                                    <img src="assets/bms-ecostruxure.jpg" alt="Postazione di supervisione BMS con Schneider Electric EcoStruxure Building Operation su monitor e smartphone" width="554" height="554" loading="lazy" decoding="async">
-                                    <span class="shot__scan" aria-hidden="true"></span>
-                                    <figcaption class="shot__tag font-mono-label text-[9px] uppercase"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]"></span>EcoStruxure Building Operation</figcaption>
-                                </figure>
-
-                                <h3 class="font-display font-extrabold text-2xl text-white leading-snug mb-3">
-                                    Supervisione BMS Schneider e Integrazione Multiprotocollo
-                                </h3>
-
-                                <p class="text-sm sm:text-base text-[#9a9aa2] leading-relaxed">
-                                    Sviluppo di pagine grafiche di supervisione, acquisizione di dispositivi in campo tramite Modbus, BACnet e DALI, collaudo funzionale e stesura del manuale operatore finale per la gestione dell'impianto.
-                                </p>
-                            </div>
-
-                            <div class="mt-10 pt-5 border-t border-[#1d1f25] flex items-center justify-between font-mono-label text-[10px] uppercase text-[#8e8e96]">
-                                <span>SCHNEIDER • MODBUS • BACNET • DALI</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 02 -->
-                    <div class="tilt reveal" data-tilt>
-                        <div class="spot h-full border border-[#1d1f25] bg-[#0f1014] p-8 sm:p-10 flex flex-col justify-between" style="transform-style:preserve-3d">
-                            <div>
-                                <div class="flex items-center justify-between gap-4 mb-10">
-                                    <span class="font-mono-label text-xs text-[#68686e]">02</span>
-                                    <span class="font-mono-label text-[10px] uppercase px-2.5 py-1 bg-[#f2f2ee] text-[#0a0a0a] font-semibold">
-                                        UNIPD &amp; SOFTWARE
-                                    </span>
-                                </div>
-
-                                <h3 class="font-display font-extrabold text-2xl text-white leading-snug mb-3">
-                                    Progetti Accademici Informatica UniPD
-                                </h3>
-
-                                <p class="text-sm sm:text-base text-[#9a9aa2] leading-relaxed">
-                                    Sviluppo di progetti software nell'ambito del corso di Laurea in Informatica presso l'Università degli Studi di Padova: programmazione ad oggetti, database relazionale, ingegneria del software, metodi e tecnologie per lo sviluppo software, calcolo numerico, tecnologie web.
-                                </p>
-                            </div>
-
-                            <div class="mt-10 pt-5 border-t border-[#1d1f25] flex items-center justify-between font-mono-label text-[10px] uppercase text-[#8e8e96]">
-                                <span>UNIVERSITÀ DEGLI STUDI DI PADOVA</span>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-
-            </div>
-        </section>
-
-        <!-- ================= 06 - CONTATTI & FOOTER ================= -->
+        <!-- ================= 05 - CONTATTI & FOOTER ================= -->
         <section id="contatti" class="pt-20 sm:pt-24">
             <div class="max-w-[1140px] mx-auto px-4 sm:px-8 pb-20">
 
@@ -1196,7 +786,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-12 items-baseline gap-4 mb-12">
                     <div class="md:col-span-4 flex items-center gap-3 font-mono-label text-[11px] uppercase text-[#68686e]">
                         <span class="w-5 h-[1px] bg-[var(--accent)]"></span>
-                        <span data-decode>06 - CONTATTI</span>
+                        <span data-decode>05 - CONTATTI</span>
                     </div>
                     <div class="md:col-span-8">
                         <h2 class="reveal font-display font-extrabold text-3xl sm:text-5xl text-white leading-tight">
@@ -1208,66 +798,33 @@
                 <!-- 4-Cell Bordered Grid -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-[#1d1f25]" data-stagger>
 
-                    <!-- Cell 1: LinkedIn -->
-                    <a href="https://www.linkedin.com/in/enricobiasini/" target="_blank" rel="noopener noreferrer" class="reveal border-r border-b border-[#1d1f25] bg-[#0e0f12] hover:bg-[#f2f2ee] hover:text-[#0a0a0a] p-6 flex items-center justify-between transition-colors group">
-                        <div class="flex items-center gap-3">
-                            <span class="font-mono-label font-bold text-xs">in</span>
-                            <span class="font-mono-label text-[11px] uppercase">LINKEDIN</span>
+                    <!-- Email (written out) -->
+                    <a href="mailto:enrico.biasini97@gmail.com" class="reveal border-r border-b border-[#1d1f25] bg-[#0e0f12] hover:bg-[#f2f2ee] hover:text-[#0a0a0a] p-6 flex items-center justify-between gap-3 transition-colors group sm:col-span-2">
+                        <div class="min-w-0">
+                            <div class="font-mono-label text-[10px] uppercase text-[#68686e] group-hover:text-[#0a0a0a] mb-1">EMAIL</div>
+                            <div class="text-sm sm:text-base break-all">enrico.biasini97@gmail.com</div>
                         </div>
                         <span class="btn-arrow text-xs text-[#68686e] group-hover:text-[#0a0a0a]">↗</span>
                     </a>
 
-                    <!-- Cell 2: Copy Email -->
+                    <!-- Copy email -->
                     <button onclick="copyEmailAddress()" class="reveal border-r border-b border-[#1d1f25] bg-[#0e0f12] hover:bg-[#f2f2ee] hover:text-[#0a0a0a] p-6 flex items-center justify-between transition-colors group text-left w-full">
-                        <div class="flex items-center gap-3">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-3.5 h-3.5"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
-                            <span class="font-mono-label text-[11px] uppercase">EMAIL (COPIA INDIRIZZO)</span>
-                        </div>
-                        <span class="btn-arrow text-xs text-[#68686e] group-hover:text-[#0a0a0a]">↗</span>
+                        <span class="font-mono-label text-[11px] uppercase">COPIA EMAIL</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-3.5 h-3.5"><rect width="14" height="14" x="8" y="8" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
                     </button>
 
-                    <!-- Cell 3: Location -->
-                    <div class="reveal border-r border-b border-[#1d1f25] bg-[#0e0f12] p-6 flex items-center justify-between">
-                        <div class="flex items-center gap-3">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-3.5 h-3.5 text-[#8e8e96]"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                            <span class="font-mono-label text-[11px] uppercase text-[#d4d4d8]">PADOVA, ITALIA</span>
-                        </div>
-                        <span class="text-xs text-[#68686e]">•</span>
-                    </div>
-
-                    <!-- Cell 4: University -->
-                    <a href="#formazione" class="reveal border-r border-b border-[#1d1f25] bg-[#0e0f12] hover:bg-[#f2f2ee] hover:text-[#0a0a0a] p-6 flex items-center justify-between transition-colors group">
-                        <div class="flex items-center gap-3">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-3.5 h-3.5"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg>
-                            <span class="font-mono-label text-[11px] uppercase">UNIPD • INFORMATICA</span>
-                        </div>
-                        <span class="text-xs text-[#68686e] group-hover:text-[#0a0a0a]">↑</span>
+                    <!-- LinkedIn -->
+                    <a href="https://www.linkedin.com/in/enricobiasini/" target="_blank" rel="noopener noreferrer" class="reveal border-r border-b border-[#1d1f25] bg-[#0e0f12] hover:bg-[#f2f2ee] hover:text-[#0a0a0a] p-6 flex items-center justify-between transition-colors group">
+                        <span class="font-mono-label text-[11px] uppercase">LINKEDIN</span>
+                        <span class="btn-arrow text-xs text-[#68686e] group-hover:text-[#0a0a0a]">↗</span>
                     </a>
 
-                </div>
-            </div>
+                    <!-- CV -->
+                    <a href="cv-enrico-biasini.pdf" download="CV-Enrico-Biasini.pdf" class="reveal border-r border-b border-[#1d1f25] bg-[#0e0f12] hover:bg-[#f2f2ee] hover:text-[#0a0a0a] p-6 flex items-center justify-between transition-colors group sm:col-span-2 lg:col-span-4">
+                        <span class="font-mono-label text-[11px] uppercase">SCARICA CV (PDF)</span>
+                        <span class="btn-arrow btn-arrow-down text-xs text-[#68686e] group-hover:text-[#0a0a0a]">↓</span>
+                    </a>
 
-            <!-- Expandable Accordion Bar -->
-            <div class="border-t border-b border-[#1d1f25] bg-[#0b0c0f]">
-                <div class="max-w-[1140px] mx-auto px-4 sm:px-8">
-                    <button onclick="toggleSummaryAccordion()" aria-expanded="false" aria-controls="summary-accordion-body" id="accordion-btn" class="w-full py-6 flex items-center justify-between text-left font-mono-label text-[11px] uppercase text-[#8e8e96] hover:text-white transition">
-                        <span>RIEPILOGO RAPIDO SU ENRICO BIASINI</span>
-                        <span id="accordion-symbol" class="text-base leading-none transition-transform duration-300">+</span>
-                    </button>
-                    <div id="summary-accordion-body" class="hidden pb-8 pt-6 border-t border-[#1d1f25] text-sm text-[#9a9aa2] grid grid-cols-1 sm:grid-cols-3 gap-6">
-                        <div>
-                            <div class="font-mono-label text-[10px] uppercase text-[#68686e] mb-1">RUOLO ATTUALE</div>
-                            <p class="text-white font-medium">System Integrator presso Team Building S.r.l. (Padova)</p>
-                        </div>
-                        <div>
-                            <div class="font-mono-label text-[10px] uppercase text-[#68686e] mb-1">ISTRUZIONE</div>
-                            <p class="text-white font-medium">3° Anno Informatica UniPD · Diploma ITI Francesco Severi Padova</p>
-                        </div>
-                        <div>
-                            <div class="font-mono-label text-[10px] uppercase text-[#68686e] mb-1">TECNOLOGIE CHIAVE</div>
-                            <p class="text-white font-medium">BMS Schneider Electric, KNX, Modbus, BACnet, DALI</p>
-                        </div>
-                    </div>
                 </div>
             </div>
 
@@ -1288,24 +845,21 @@
                         <a href="#chi-sono" class="hover:text-white transition">Chi Sono</a>
                         <a href="#esperienze" class="hover:text-white transition">Esperienze</a>
                         <a href="#formazione" class="hover:text-white transition">Formazione</a>
+                        <a href="#competenze" class="hover:text-white transition">Competenze</a>
+                        <a href="#contatti" class="hover:text-white transition">Contatti</a>
                         <a href="https://www.linkedin.com/in/enricobiasini/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">LinkedIn ↗</a>
                     </div>
                 </div>
 
                 <div class="max-w-[1140px] mx-auto px-4 sm:px-8 mt-12 pt-8 border-t border-[#1d1f25] flex flex-wrap items-center justify-between gap-4 text-[11px] text-[#68686e]">
                     <span>© 2026 Enrico Biasini · Padova, Italia</span>
-                    <span class="font-mono-label text-[10px] uppercase">BUILDING AUTOMATION &amp; COMPUTER SCIENCE</span>
                 </div>
             </footer>
         </section>
     </main>
 
-    <!-- Cursor-following image preview -->
-    <div class="hover-preview" id="hover-preview" aria-hidden="true"><img alt="" src="assets/bms-ecostruxure.jpg" loading="lazy"></div>
-
     <!-- Floating contact button -->
-    <a href="#contatti" id="fab" class="fixed bottom-5 right-5 z-40 font-mono-label text-[10px] uppercase px-4 py-3 bg-[#f2f2ee] text-[#0a0a0a] font-semibold shadow-[0_10px_30px_-10px_rgba(90,216,255,.5)] flex items-center gap-2 is-away">
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+    <a href="#contatti" id="fab" class="fixed bottom-5 right-5 z-40 font-mono-label text-[10px] uppercase px-4 py-3 bg-[#f2f2ee] text-[#0a0a0a] font-semibold shadow-[0_10px_30px_-10px_rgba(0,0,0,.6)] flex items-center gap-2 is-away">
         <span>CONTATTAMI</span>
     </a>
 
@@ -1387,26 +941,6 @@
             document.querySelectorAll('[data-decode]').forEach(el => dio.observe(el));
         }
 
-        /* ---------- Count up ---------- */
-        const counters = document.querySelectorAll('[data-count]');
-        if (!reduce && 'IntersectionObserver' in window) {
-            counters.forEach(el => el.textContent = '0');
-            const cio = new IntersectionObserver(entries => {
-                entries.forEach(e => {
-                    if (!e.isIntersecting) return;
-                    cio.unobserve(e.target);
-                    const el = e.target, target = +el.dataset.count, dur = 1200, t0 = performance.now();
-                    const step = now => {
-                        const p = Math.min(1, (now - t0) / dur);
-                        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-                        if (p < 1) requestAnimationFrame(step);
-                    };
-                    requestAnimationFrame(step);
-                });
-            }, { threshold: 0.6 });
-            counters.forEach(el => cio.observe(el));
-        }
-
         /* ---------- Scroll progress + FAB + nav ---------- */
         const bar = document.getElementById('scroll-progress');
         const fab = document.getElementById('fab');
@@ -1431,7 +965,7 @@
                     navLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + e.target.id));
                 });
             }, { rootMargin: '-45% 0px -50% 0px' });
-            ['chi-sono', 'esperienze', 'formazione', 'competenze', 'progetti', 'contatti'].forEach(id => {
+            ['chi-sono', 'esperienze', 'formazione', 'competenze', 'contatti'].forEach(id => {
                 const s = document.getElementById(id); if (s) nio.observe(s);
             });
         }
@@ -1449,17 +983,6 @@
         }
         menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
         menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-
-        /* ---------- Spotlight cards ---------- */
-        if (finePointer) {
-            document.querySelectorAll('.spot').forEach(card => {
-                card.addEventListener('pointermove', e => {
-                    const r = card.getBoundingClientRect();
-                    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-                    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-                });
-            });
-        }
 
         /* ---------- 3D tilt with spring ---------- */
         function tilt(wrap) {
@@ -1487,34 +1010,8 @@
         }
         if (!reduce && finePointer) document.querySelectorAll('[data-tilt]').forEach(tilt);
 
-        /* ---------- Device boot + terminal typing ---------- */
+        /* ---------- Profile card ---------- */
         const device = document.getElementById('device');
-        const leds = device.querySelectorAll('[data-led]');
-        const lines = [...document.querySelectorAll('#terminal .term-line')];
-        const caret = document.getElementById('caret');
-
-        function typeTerminal() {
-            if (reduce) { lines.forEach(l => l.classList.add('is-typed')); return; }
-            const targets = lines.map(l => l.querySelector('[data-type]'));
-            const texts = targets.map(t => t.textContent);
-            targets.forEach(t => t.textContent = '');
-            caret.style.display = 'none';
-            let li = 0;
-            const cur = document.createElement('span'); cur.className = 'caret';
-            function nextLine() {
-                if (li >= lines.length) { cur.remove(); caret.style.display = ''; return; }
-                const line = lines[li], t = targets[li], txt = texts[li];
-                line.classList.add('is-typed');
-                t.after(cur);
-                let i = 0;
-                (function typeChar() {
-                    t.textContent = txt.slice(0, ++i);
-                    if (i < txt.length) setTimeout(typeChar, 18 + Math.random() * 28);
-                    else { li++; setTimeout(nextLine, 140); }
-                })();
-            }
-            nextLine();
-        }
 
         /* ---------- Isometric building card ---------- */
         const bms = (function () {
@@ -1564,7 +1061,7 @@
             mk('polygon', { points: P([iso(20, 20, TOP + R), iso(72, 20, TOP + R), iso(72, 50, TOP + R), iso(20, 50, TOP + R)]), fill: '#22252d', stroke: '#3a3e47' });
             const fc = iso(46, 35, TOP + R);
             const fanWrap = mk('g', { transform: 'translate(' + fc[0].toFixed(1) + ' ' + fc[1].toFixed(1) + ') scale(1 0.58)' });
-            mk('circle', { r: 13, fill: 'none', stroke: 'rgba(90,216,255,.7)' }, fanWrap);
+            mk('circle', { r: 13, fill: 'none', stroke: '#3a3e47' }, fanWrap);
             const fan = mk('g', { class: 'iso-fan' }, fanWrap);
             mk('rect', { x: -13, y: -13, width: 26, height: 26, fill: 'none', stroke: 'none' }, fan);
             mk('path', { d: 'M0 -11V11M-11 0H11', stroke: '#5a5e68', 'stroke-width': 2 }, fan);
@@ -1572,7 +1069,6 @@
             // bus riser on the right face (vertical flow)
             const r0 = iso(W, D * .06, 0), r1 = iso(W, D * .06, TOP);
             mk('line', { x1: r0[0], y1: r0[1], x2: r1[0], y2: r1[1], stroke: '#2c2f37' });
-            mk('line', { class: 'iso-flow', x1: r0[0], y1: r0[1], x2: r1[0], y2: r1[1] });
 
             // leaders + HTML labels
             const LX = 338, leads = [], dots = [], labels = [];
@@ -1599,15 +1095,6 @@
                 p.style.transitionDelay = (i * 90) + 'ms';
             });
 
-            // labels index f (0 = top) <-> floor index 3 - f
-            let sel = -1;
-            function select(f) {
-                sel = f;
-                floors.forEach((fl, i) => fl.g.classList.toggle('is-sel', i === 3 - f));
-                leads.forEach((p, i) => p.classList.toggle('is-sel', i === f));
-                dots.forEach((d, i) => d.classList.toggle('is-sel', i === f));
-                labels.forEach((l, i) => l.classList.toggle('is-sel', i === f));
-            }
             const PATTERN = [[1, 1, 1, 1, 1, 1, 1, 0, 1, 1], [0, 1, 1, 0, 1, 0, 1, 1, 0, 1], [1, 0, 1, 1, 1, 1, 0, 1, 1, 1], [1, 1, 0, 1, 1, 0, 1, 1, 1, 0]];
             function lightUp(animated) {
                 floors.forEach((fl, i) => fl.wins.forEach((w, j) => {
@@ -1616,206 +1103,24 @@
                     setTimeout(() => w.classList.add('on'), i * 230 + j * 45);
                 }));
             }
-            let running = false, inView = true;
+            let running = false;
             function start(isStatic) {
                 if (running) return; running = true;
                 leads.forEach(p => { p.style.strokeDashoffset = 0; });
                 lightUp(!isStatic);
-                if (isStatic) { select(0); return; }
-                setTimeout(() => {
-                    select(0);
-                    setInterval(() => { if (!document.hidden && inView) select((sel + 1) % 4); }, 2600);
-                    setInterval(() => {
-                        if (document.hidden || !inView) return;
-                        const fl = floors[Math.random() * 4 | 0];
-                        fl.wins[Math.random() * fl.wins.length | 0].classList.toggle('on');
-                    }, 1600);
-                }, 1300);
-                if ('IntersectionObserver' in window) new IntersectionObserver(e => { inView = e[0].isIntersecting; }).observe(device);
             }
             return { start };
         })();
 
         function boot() {
-            if (reduce) {
-                leds.forEach(l => l.classList.add('on'));
-                device.classList.add('is-booted');
-                bms.start(true);
-                typeTerminal();
-                return;
-            }
-            device.classList.add('is-booting');
-            setTimeout(() => leds[0].classList.add('on'), 250);
-            setTimeout(() => leds[1].classList.add('on', 'amber'), 600);
-            setTimeout(() => leds[2].classList.add('on', 'blink'), 950);
-            setTimeout(() => { leds[1].classList.remove('amber'); device.classList.add('is-booted'); bms.start(false); }, 1350);
-            setTimeout(typeTerminal, 1500);
+            device.classList.add('is-booted');
+            bms.start(reduce);
         }
-        if ('IntersectionObserver' in window) {
+        if (!reduce && 'IntersectionObserver' in window) {
             const bio = new IntersectionObserver(e => { if (e[0].isIntersecting) { bio.disconnect(); setTimeout(boot, 300); } }, { threshold: 0.4 });
             bio.observe(device);
         } else boot();
 
-        /* ---------- Competenze bus: modules load ---------- */
-        const bus = document.getElementById('bus');
-        const modules = [...document.querySelectorAll('#modules .module')];
-        function loadModules() {
-            bus && bus.classList.add('is-live');
-            modules.forEach((m, i) => setTimeout(() => {
-                m.classList.add('is-loaded');
-                const badge = m.querySelector('.mod-badge');
-                badge.classList.add('is-loaded');
-                badge.querySelector('.led').classList.add('on');
-                badge.querySelector('.mod-state').textContent = 'CARICATO';
-            }, reduce ? 0 : 700 + i * 650));
-        }
-        if ('IntersectionObserver' in window) {
-            const mio = new IntersectionObserver(e => { if (e[0].isIntersecting) { mio.disconnect(); loadModules(); } }, { threshold: 0.25 });
-            mio.observe(document.getElementById('modules'));
-        } else loadModules();
-
-        /* BMS photo: scan-in reveal */
-        document.querySelectorAll('[data-shot]').forEach(shot => {
-            if (reduce || !('IntersectionObserver' in window)) { shot.classList.add('is-scanned'); return; }
-            const sio = new IntersectionObserver(e => { if (e[0].isIntersecting) { sio.disconnect(); setTimeout(() => shot.classList.add('is-scanned'), 250); } }, { threshold: 0.35 });
-            sio.observe(shot);
-        });
-
-        /* Row hover preview following the cursor */
-        const preview = document.getElementById('hover-preview');
-        if (preview && finePointer && !reduce) {
-            let px = 0, py = 0, cx = 0, cy = 0, praf = 0, active = false;
-            const loop = () => {
-                cx += (px - cx) * 0.18; cy += (py - cy) * 0.18;
-                const rot = Math.max(-8, Math.min(8, (px - cx) * 0.08));
-                preview.style.transform = 'translate3d(' + (cx + 24).toFixed(1) + 'px,' + (cy - 100).toFixed(1) + 'px,0) rotate(' + rot.toFixed(2) + 'deg)';
-                if (active || Math.abs(px - cx) > 0.5) praf = requestAnimationFrame(loop); else praf = 0;
-            };
-            document.querySelectorAll('[data-preview]').forEach(row => {
-                row.addEventListener('pointerenter', e => {
-                    preview.querySelector('img').src = row.dataset.preview;
-                    px = cx = e.clientX; py = cy = e.clientY;
-                    active = true; preview.classList.add('is-on');
-                    if (!praf) praf = requestAnimationFrame(loop);
-                });
-                row.addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; });
-                row.addEventListener('pointerleave', () => { active = false; preview.classList.remove('is-on'); });
-            });
-        }
-
-        /* UniPD progress bar (3rd year in progress) */
-        const prog = document.querySelector('[data-progress] > span');
-        if (prog && 'IntersectionObserver' in window) {
-            const pio = new IntersectionObserver(e => { if (e[0].isIntersecting) { pio.disconnect(); prog.style.width = '86%'; } }, { threshold: 0.8 });
-            pio.observe(prog.parentElement);
-        } else if (prog) prog.style.width = '86%';
-
-        /* ---------- Hero: animated bus network ---------- */
-        const canvas = document.getElementById('hero-net');
-        if (canvas && !reduce && canvas.getContext) {
-            const ctx = canvas.getContext('2d');
-            const STEP = 64;
-            let w = 0, h = 0, nodes = [], edges = [], adj = new Map(), packets = [], running = false, raf = 0;
-            const mouse = { x: -9999, y: -9999 };
-            const ACC = '90,216,255';
-
-            function build() {
-                const dpr = Math.min(devicePixelRatio || 1, 2);
-                const r = canvas.getBoundingClientRect();
-                w = r.width; h = r.height;
-                canvas.width = w * dpr; canvas.height = h * dpr;
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                nodes = []; edges = []; adj = new Map(); packets = [];
-                const cols = Math.ceil(w / STEP) + 1, rows = Math.ceil(h / STEP) + 1, grid = [];
-                for (let j = 0; j < rows; j++) {
-                    grid[j] = [];
-                    for (let i = 0; i < cols; i++) {
-                        if (Math.random() < 0.38) {
-                            const n = { x: i * STEP + 0.5, y: j * STEP + 0.5, a: 0 };
-                            grid[j][i] = n; nodes.push(n); adj.set(n, []);
-                        }
-                    }
-                }
-                const link = (a, b) => { const e = [a, b]; edges.push(e); adj.get(a).push([e, b]); adj.get(b).push([e, a]); };
-                for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-                    const n = grid[j][i]; if (!n) continue;
-                    for (let k = i + 1; k < cols; k++) if (grid[j][k]) { if (Math.random() < 0.6) link(n, grid[j][k]); break; }
-                    for (let k = j + 1; k < rows; k++) if (grid[k][i]) { if (Math.random() < 0.5) link(n, grid[k][i]); break; }
-                }
-                const count = Math.max(4, Math.round(edges.length / 9));
-                for (let i = 0; i < count; i++) spawn();
-            }
-            function spawn() {
-                if (!edges.length) return;
-                const e = edges[Math.random() * edges.length | 0];
-                const fwd = Math.random() < 0.5;
-                packets.push({ from: fwd ? e[0] : e[1], to: fwd ? e[1] : e[0], t: Math.random(), v: 0.006 + Math.random() * 0.01 });
-            }
-            function step(p) {
-                p.t += p.v * (STEP / Math.max(STEP, Math.hypot(p.to.x - p.from.x, p.to.y - p.from.y))) * 1.6;
-                if (p.t >= 1) {
-                    p.to.a = 1;
-                    const opts = adj.get(p.to).filter(([, n]) => n !== p.from);
-                    const pick = (opts.length ? opts : adj.get(p.to))[Math.random() * (opts.length || adj.get(p.to).length) | 0];
-                    if (!pick) { p.t = 0; return; }
-                    p.from = p.to; p.to = pick[1]; p.t = 0;
-                }
-            }
-            function draw() {
-                ctx.clearRect(0, 0, w, h);
-                ctx.lineWidth = 1;
-                ctx.strokeStyle = 'rgba(255,255,255,0.05)';
-                ctx.beginPath();
-                edges.forEach(([a, b]) => { ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); });
-                ctx.stroke();
-
-                nodes.forEach(n => {
-                    const d = Math.hypot(n.x - mouse.x, n.y - mouse.y);
-                    const near = Math.max(0, 1 - d / 160);
-                    n.a *= 0.94;
-                    const glow = Math.max(n.a, near);
-                    ctx.fillStyle = glow > 0.02 ? 'rgba(' + ACC + ',' + (0.25 + glow * 0.75) + ')' : 'rgba(255,255,255,0.16)';
-                    const s = 2 + glow * 2;
-                    ctx.fillRect(n.x - s / 2, n.y - s / 2, s, s);
-                    if (n.a > 0.05) {
-                        ctx.strokeStyle = 'rgba(' + ACC + ',' + (n.a * 0.5) + ')';
-                        ctx.strokeRect(n.x - 6 - (1 - n.a) * 6, n.y - 6 - (1 - n.a) * 6, 12 + (1 - n.a) * 12, 12 + (1 - n.a) * 12);
-                    }
-                });
-
-                packets.forEach(p => {
-                    step(p);
-                    const x = p.from.x + (p.to.x - p.from.x) * p.t, y = p.from.y + (p.to.y - p.from.y) * p.t;
-                    const tail = Math.max(0, p.t - 0.45);
-                    const tx = p.from.x + (p.to.x - p.from.x) * tail, ty = p.from.y + (p.to.y - p.from.y) * tail;
-                    const g = ctx.createLinearGradient(tx, ty, x, y);
-                    g.addColorStop(0, 'rgba(' + ACC + ',0)');
-                    g.addColorStop(1, 'rgba(' + ACC + ',0.85)');
-                    ctx.strokeStyle = g; ctx.lineWidth = 1.5;
-                    ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(x, y); ctx.stroke();
-                    ctx.fillStyle = 'rgba(' + ACC + ',0.18)';
-                    ctx.beginPath(); ctx.arc(x, y, 5, 0, 6.283); ctx.fill();
-                    ctx.fillStyle = '#dff7ff';
-                    ctx.beginPath(); ctx.arc(x, y, 1.6, 0, 6.283); ctx.fill();
-                });
-                ctx.lineWidth = 1;
-                if (running) raf = requestAnimationFrame(draw);
-            }
-            function start() { if (!running) { running = true; raf = requestAnimationFrame(draw); } }
-            function stop() { running = false; cancelAnimationFrame(raf); }
-
-            build();
-            let rt;
-            addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 200); });
-            const hero = document.getElementById('hero');
-            hero.addEventListener('pointermove', e => {
-                const r = canvas.getBoundingClientRect();
-                mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
-            });
-            hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
-            new IntersectionObserver(e => e[0].isIntersecting ? start() : stop()).observe(canvas);
-            document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
-        }
     })();
 
     /* ---------- Toast helper ---------- */
@@ -1847,15 +1152,6 @@
         showToast('INDIRIZZO EMAIL COPIATO: ' + email);
     }
 
-    /* ---------- Accordion toggle ---------- */
-    function toggleSummaryAccordion() {
-        const body = document.getElementById('summary-accordion-body');
-        const symbol = document.getElementById('accordion-symbol');
-        const btn = document.getElementById('accordion-btn');
-        const isHidden = body.classList.toggle('hidden');
-        symbol.style.transform = isHidden ? '' : 'rotate(45deg)';
-        btn.setAttribute('aria-expanded', !isHidden);
-    }
     </script>
 
 </body>
